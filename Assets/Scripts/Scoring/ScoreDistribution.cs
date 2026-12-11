@@ -23,11 +23,11 @@ namespace QuantumCrossy.Scoring
 
         static readonly Eigenstate[] States =
         {
-            new Eigenstate("바닥", 1f),
-            new Eigenstate("낮음", 3f),
-            new Eigenstate("중간", 8f),
-            new Eigenstate("높음", 20f),
-            new Eigenstate("전설", 50f)
+            new Eigenstate("기저", 1f),
+            new Eigenstate("낮음", 1.5f),
+            new Eigenstate("중간", 2f),
+            new Eigenstate("높음", 3f),
+            new Eigenstate("여기", 5f)
         };
 
         static readonly float[] BaseWeights = { 0.50f, 0.28f, 0.14f, 0.06f, 0.02f };

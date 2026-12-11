@@ -9,7 +9,7 @@ namespace QuantumCrossy.UI
         const string WarmupText =
             "길건너 양자들 고득점 확률 진행 광자 스와이프 마우스 드래그 또는 WASD 방향키 스페이스는 전진 " +
             "얇은 판에 닿으면 측정 파동함수 붕괴 측정 게이트에 닿았습니다 " +
-            "관측된 상태 점수 직전 모은 다시 하기 바닥 낮음 중간 높음 전설 +%./";
+            "관측된 상태 점수 직전 모은 다시 하기 기저 낮음 중간 높음 여기 +%./";
 
         Font font;
         Text probabilityText;
@@ -66,8 +66,6 @@ namespace QuantumCrossy.UI
             var hintRect = hintRoot.GetComponent<RectTransform>();
             Place(hintRect, 0.07f, 0.02f, 0.93f, 0.13f);
             Text hint = CreateText(hintRoot.transform, "HintText", 28, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.82f));
-            Stretch(hint.rectTransform);
-            hint.text = "스와이프 / 마우스 드래그 / WASD\n스페이스는 전진\n게이트에 닿으면 측정";
 
             collapseRoot = CreateChild(safeRoot, "Collapse");
             var panel = collapseRoot.GetComponent<RectTransform>();

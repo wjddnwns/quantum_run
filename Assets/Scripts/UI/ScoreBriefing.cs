@@ -27,7 +27,7 @@ namespace QuantumCrossy.UI
             unlockAt = Time.unscaledTime + InputDelay;
             string body = BuildBody(config, distribution);
             Font font = KoreanFont.Load();
-            KoreanFont.Warmup(font, "길건너 양자들" + body + "탭하거나 아무 키나 눌러 시작", 64);
+            KoreanFont.Warmup(font, "길건너 큐빗들" + body + "탭하거나 아무 키나 눌러 시작", 64);
 
             var canvasGo = new GameObject("BriefingCanvas", typeof(RectTransform));
             canvasGo.transform.SetParent(transform, false);
@@ -51,12 +51,12 @@ namespace QuantumCrossy.UI
             safeRoot = safeGo.GetComponent<RectTransform>();
             Stretch(safeRoot);
 
-            Text title = CreateText(safeRoot, "Title", font, 60, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(0.55f, 0.95f, 1f));
-            Place(title.rectTransform, 0.08f, 0.84f, 0.92f, 0.96f);
-            title.text = "길건너 양자들";
+            Text title = CreateText(safeRoot, "Title", font, 124, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(0.55f, 0.95f, 1f));
+            Place(title.rectTransform, 0.08f, 0.74f, 0.92f, 0.96f);
+            title.text = "길건너 큐빗들";
 
             Text rules = CreateText(safeRoot, "Rules", font, 34, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.92f, 0.95f, 0.98f));
-            Place(rules.rectTransform, 0.07f, 0.22f, 0.93f, 0.82f);
+            Place(rules.rectTransform, 0.07f, 0.14f, 0.93f, 0.82f);
             rules.text = body;
 
             Text prompt = CreateText(safeRoot, "Prompt", font, 32, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.65f));
@@ -116,12 +116,12 @@ namespace QuantumCrossy.UI
 
             float percent = distribution.HighScoreProbability * 100f;
             return
-                "광선을 모으면 고득점 확률이 오른다.\n" +
-                "고득점은 배수 " + distribution.HighScoreCutoff.ToString("0.##") +
-                " 이상이다. 지금은 " + percent.ToString("0.#") + "%.\n\n" +
-                "게이트에 닿으면 측정된다.\n" +
-                "그 확률로 상태를 하나 뽑고, 게임은 끝난다.\n" +
-                "점수 = 상태 배수 × 전진한 칸 × " + config.scorePerDistance.ToString("0.##") + "\n" +
+                "광선을 모으면 고득점 확률이 오릅니다.\n" +
+                //"고득점은 배수 " + distribution.HighScoreCutoff.ToString("0.##") +
+                //" 이상이다. 지금은 " + percent.ToString("0.#") + "%.\n\n" +
+                "게임 종료시 확률에 따라 상태가 결정됩니다.\n" +
+                "게이트에 닿아 측정되지 않도록 조심하세요!\n\n" +
+                "점수 = 상태 배수 × 전진한 칸 \n" +
                 states;
         }
 
