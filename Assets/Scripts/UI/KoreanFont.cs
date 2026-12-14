@@ -4,7 +4,7 @@ namespace QuantumCrossy.UI
 {
     public static class KoreanFont
     {
-        const string ResourcePath = "Fonts/GothicA1-Regular";
+        const string ResourcePath = "Fonts/뚝딱감자체";
 
         public static Font Load()
         {
