@@ -76,7 +76,7 @@ namespace QuantumCrossy.Player
             Vector3 start = transform.position;
             Face(start, worldTarget);
 
-            float duration = Mathf.Max(0.05f, config.hopDuration);
+            float duration = Mathf.Max(0.02f, config.HopDurationAtRow(target.y));
             float height = config.hopHeight;
             float t = 0f;
             while (t < 1f)
