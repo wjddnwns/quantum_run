@@ -196,22 +196,41 @@ namespace QuantumCrossy.Lanes
             BlobShadow.Attach(tree.transform, 0.72f, 0.72f, renderer);
         }
 
+        /// <summary>
+        /// 행 번호로만 정한다(광자 등 플레이 중 상태와 무관).
+        /// 속도 = 시작 + (극한 - 시작) × (1 - (1 - r)^행), r = 행당 감소율.
+        /// </summary>
+        /// <summary>
+        /// 0 = 시작 속도, 1 = 극한 속도. 간격 랜덤폭 보간에 쓴다.
+        /// </summary>
+        float SpeedT(float speed)
+        {
+            float range = config.gateSpeedLimit - config.gateSpeedStart;
+            return range <= 0f ? 1f : Mathf.Clamp01((speed - config.gateSpeedStart) / range);
+        }
+
         void SpawnGates(Lane lane, int row)
         {
-            int count = Random.Range(config.minGatesPerLane, config.maxGatesPerLane + 1);
-            float speed = config.gateSpeed + Mathf.Max(0, row) * config.gateSpeedPerRow;
-            speed = Mathf.Clamp(speed, 0.5f, config.maxGateSpeed);
-            speed *= Random.Range(0.88f, 1.12f);
+            float baseSpeed = config.GateSpeedAtRow(row);
+            float t = SpeedT(baseSpeed);
+
+            // 속도가 빠를수록 간격이 짧아진다. 최소 시간 간격(초 × 속도) 아래로는 내려가지 않는다.
+            float span = config.gateTravelHalf * 2f;
+            float minGap = config.gateGapMinSeconds * baseSpeed;
+            float gap = Mathf.Clamp(config.gateGapStart * config.gateSpeedStart / baseSpeed, minGap, span);
+
+            // 간격 랜덤폭(±%)은 시작 30% → 극한 15%로 줄어든다.
+            float jitter = Mathf.Lerp(config.gateGapJitterStartPercent, config.gateGapJitterEndPercent, t) / 100f;
+
+            // 레인 안의 판은 같은 속도로 움직인다. 속도 랜덤은 레인마다 한 번 뽑는다.
+            float speedFactor = 1f + Random.Range(-config.gateSpeedJitterPercent, config.gateSpeedJitterPercent) / 100f;
+            float speed = baseSpeed * speedFactor;
             if ((row & 1) == 0)
                 speed = -speed;
 
-            float span = config.gateTravelHalf * 2f;
-            float spacing = span / count;
-            float offset = Random.Range(0f, spacing);
-
-            for (int i = 0; i < count; i++)
+            float x = -config.gateTravelHalf + Random.Range(0f, gap);
+            while (x <= config.gateTravelHalf)
             {
-                float x = -config.gateTravelHalf + offset + i * spacing;
                 GameObject go = gatePrefab != null
                     ? Instantiate(gatePrefab)
                     : new GameObject();
@@ -234,6 +253,8 @@ namespace QuantumCrossy.Lanes
                 if (visual != null)
                     gate.SetPillars(visual.PillarHalf, visual.PillarCenter);
                 lane.AddGate(gate);
+
+                x += gap * (1f + Random.Range(-jitter, jitter));
             }
         }
 

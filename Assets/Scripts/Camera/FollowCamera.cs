@@ -77,7 +77,7 @@ namespace QuantumCrossy.CameraRig
             Vector3 anchor = target.position;
             anchor.y = config.playerBaseY;
             return anchor;
-            }
+        }
 
         Vector3 DesiredPosition()
         {
@@ -95,20 +95,18 @@ namespace QuantumCrossy.CameraRig
                 t
             );
 
-            // 지면 기준 하향 각도
-            const float pitch = 50f;
-
             // 수평 거리
             float horizontalDistance = Mathf.Sqrt(
                 side * side + back * back
             );
 
-            // 하향 각도에 맞춰 높이 계산
+            // 지면 기준 하향 각도(config.cameraPitch)에 맞춰 높이 계산
             float height = 0.15f +
-                horizontalDistance * Mathf.Tan(pitch * Mathf.Deg2Rad);
+                horizontalDistance * Mathf.Tan(config.cameraPitch * Mathf.Deg2Rad);
 
-        return Anchor() + new Vector3(side, height, -back);
-        }   
+            return Anchor() + new Vector3(side, height, -back);
+        }
+
         float CurrentFov()
         {
             return Mathf.Lerp(config.portraitFov, config.landscapeFov, AspectT());
